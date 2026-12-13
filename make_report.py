@@ -3,24 +3,16 @@
 import sys
 from pathlib import Path
 
-from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
-from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus import Paragraph
 
 from audit import ROOT, items, run
 
-INK = "#142932"
-TEAL = "#006859"
-RUST = "#A64125"
-MUTED = "#475D64"
-LINE = "#C8D4D3"
-SANS = "Helvetica"
-BOLD = "Helvetica-Bold"
-SERIF = "Times-Bold"
 WIDTH, HEIGHT = A4
-LEFT, RIGHT = 37, WIDTH - 37
-SPAN = RIGHT - LEFT
+MARGIN = 51
+SPAN = WIDTH - 2 * MARGIN
 
 
 def check_examples(rows):
@@ -51,7 +43,7 @@ def build(destination):
     d = results["diagnostics"]
     jobs, exact = m["jobs"], m["exact_jobs"]
     correct, wrong, missed = m["tp"], m["fp"], m["fn"]
-    predicted, target = m["predicted"], m["target"]
+    predicted = m["predicted"]
     if wrong <= missed or filtered["tp"] != correct or filtered["fn"] != missed:
         raise ValueError("Review the recommendation against the changed results.")
 
@@ -61,182 +53,118 @@ def build(destination):
     c.setTitle(f"Skill tag audit | {jobs} synthetic job descriptions")
     c.setCreator("ReportLab")
 
-    def text(x, y, s, size=10.5, font=SANS, colour=INK, align_right=False):
-        width = stringWidth(s, font, size)
-        if align_right:
-            x -= width
-        if x < LEFT - 0.1 or x + width > RIGHT + 0.1 or y > HEIGHT - 18:
-            raise ValueError(f"Text exceeds the margins: {s}")
-        c.setFont(font, size)
-        c.setFillColor(HexColor(colour))
-        c.drawString(x, HEIGHT - y, s)
+    y = HEIGHT - 53
 
-    def block(x, y, w, h, colour):
-        c.setFillColor(HexColor(colour))
-        c.rect(x, HEIGHT - y - h, w, h, fill=1, stroke=0)
+    def paragraph(content, *, size=11, leading=15.8, before=8, bold=False):
+        nonlocal y
+        style = ParagraphStyle(
+            "body",
+            fontName="Helvetica-Bold" if bold else "Helvetica",
+            fontSize=size,
+            leading=leading,
+        )
+        para = Paragraph(content, style)
+        _, height = para.wrap(SPAN, HEIGHT)
+        y -= before + height
+        if y < 32:
+            raise ValueError(f"Report exceeds one page at {content[:40]}")
+        para.drawOn(c, MARGIN, y)
 
-    def paragraph(x, y, s, *, width=None, size=10.5, leading=14, colour=INK):
-        line = ""
-        for word in s.split():
-            trial = (line + " " + word).strip()
-            if stringWidth(trial, SANS, size) > (width or RIGHT - x):
-                text(x, y, line, size, SANS, colour)
-                y += leading
-                line = word
-            else:
-                line = trial
-        text(x, y, line, size, SANS, colour)
-        return y
+    def heading(title):
+        paragraph(title, size=12, leading=15, before=15, bold=True)
 
-    text(LEFT, 36, "SKILL TAG AUDIT", 9, BOLD, TEAL)
-    text(
-        RIGHT,
-        36,
-        f"{jobs} SYNTHETIC INTERNSHIPS    /    {d['listed_skills']} LISTED SKILLS",
-        8.5,
-        BOLD,
-        MUTED,
-        True,
-    )
-    block(LEFT, 46, SPAN, 1.25, INK)
-    text(LEFT, 81, f"Only {exact} of {jobs} jobs had exactly the right tags", 26, SERIF)
-    text(
-        LEFT,
-        102,
-        "Using every tag to screen applicants could rule out students who meet all the requirements.",
-        11.4,
-        SANS,
-        MUTED,
-    )
+    def rule():
+        c.setLineWidth(0.45)
+        c.setStrokeGray(0.6)
+        c.line(MARGIN, y, WIDTH - MARGIN, y)
 
-    for i, (name, n, denominator, detail, colour) in enumerate(
-        [
-            ("PRECISION", correct, predicted, "tags correct", TEAL),
-            ("RECALL", correct, target, "requirements found", TEAL),
-            ("MISS RATE", missed, target, "requirements missed", RUST),
-        ]
-    ):
-        x = LEFT + i * (SPAN + 12) / 3
-        text(x, 132, name, 8.8, BOLD, colour)
-        text(x, 161, f"{100 * n / denominator:.1f}%", 25, BOLD, colour)
-        text(x, 178, f"{n}/{denominator} {detail}", 9.8)
-
-    # One segment per distinct job outcome. Every posting appears exactly once.
-    both = m["jobs_with_wrong"] + m["jobs_with_miss"] - (jobs - exact)
-    x = LEFT
-    outcomes = [
-        (exact, "exact", TEAL),
-        (m["jobs_with_wrong"] - both, "extra tags only", "#486177"),
-        (both, "both errors", "#984732"),
-        (m["jobs_with_miss"] - both, "misses only", "#BF8139"),
-    ]
-    for n, _, colour in outcomes:
-        width = SPAN * n / jobs
-        block(x, 198, width - 1, 8, colour)
-        x += width
-    captions = [f"{n} {name}" for n, name, _ in outcomes]
-    widths = [stringWidth(s, BOLD, 9.7) + 12 for s in captions]
-    gap = (SPAN - sum(widths)) / (len(outcomes) - 1)
-    x = LEFT
-    for caption, width, (_, _, colour) in zip(captions, widths, outcomes):
-        block(x, 217, 6, 6, colour)
-        text(x + 12, 223, caption, 9.7, BOLD)
-        x += width + gap
-
-    text(LEFT, 253, "How the tags were judged", 16.8, SERIF)
-    y = paragraph(
-        LEFT,
-        271,
-        "Each tag was treated as a screening requirement. It earned credit if it matched a listed skill that "
-        "the job explicitly required or used daily. An unmatched requirement was a miss. A tagged preference "
-        "was wrong for screening, and leaving it out carried no penalty. Titles alone supplied no evidence.",
-    )
-    y = paragraph(
-        LEFT,
-        y + 19,
-        f"Each job-skill pair counted once. Matching ignored case and extra spaces and allowed "
-        f"{d['accepted_aliases']} aliases, including JS for JavaScript and Excel for Microsoft Excel. "
-        "Broader terms and unknown tags earned no credit.",
-    )
-    y = paragraph(
-        LEFT,
-        y + 19,
-        f"Counting preferences too gives {100 * alt['tp'] / alt['predicted']:.1f}% precision "
-        f"({alt['tp']}/{alt['predicted']}) and a {100 * alt['fn'] / alt['target']:.1f}% miss rate "
-        f"({alt['fn']}/{alt['target']}).",
-        colour=TEAL,
-    )
-
-    y += 32
-    text(LEFT, y, "Where the model went wrong", 16.8, SERIF)
-    text(RIGHT, y, f"{wrong} WRONG TAGS    /    {missed} MISSES", 8.5, BOLD, MUTED, True)
-    for n, title, detail in [
-        (
-            d["wrong_unrequested"] + d["wrong_unmapped"],
-            "Unsupported tags",
-            (
-                f"{d['wrong_unrequested']} tags were on the skill list but absent from the job, including SAP in JD004 "
-                f"and Kubernetes in JD007. The other {d['wrong_unmapped']} had no valid mapping, including Leadership in JD003."
-            ),
-        ),
-        (
-            d["wrong_preferred"],
-            "Preferences treated as requirements",
-            (
-                "The model tagged Zendesk in JD009, where it was a bonus, and missed it in JD029, where it was "
-                f"required. In {d['jobs_preferred_and_miss']} of {d['jobs_wrong_preferred']} jobs with a tagged preference, "
-                "the model also missed a requirement."
-            ),
-        ),
-        (
-            missed,
-            "Requirements left out",
-            (
-                "The model omitted React in JD002 and both Interviewing and HR Operations in JD010. In JD023, "
-                "it returned API. A student searching for the specific skill, REST APIs, could miss that role."
-            ),
-        ),
-    ]:
-        y += 16
-        block(LEFT, y, SPAN, 0.6, LINE)
-        text(LEFT, y + 24, str(n), 20, SERIF, RUST)
-        text(LEFT + 41, y + 16, title, 10.9, BOLD)
-        y = paragraph(LEFT + 41, y + 33, detail, size=10.4, leading=14.1)
-
-    y += 21
-    block(LEFT, y, SPAN, 1.3, TEAL)
-    text(LEFT, y + 24, "Require evidence before using a tag to screen", 16.8, SERIF, TEAL)
-    y = paragraph(
-        LEFT,
-        y + 42,
-        f"Wrong tags outnumbered misses {wrong} to {missed}. The prototype keeps a tag only when the job names "
-        f"the skill as required or used daily. On these same {jobs} jobs it removed {wrong - filtered['fp']} wrong "
-        f"tags and kept all {correct} correct ones. It recovered none of the {missed} misses.",
-    )
-    y = paragraph(
-        LEFT,
-        y + 19,
-        f"Exact matches rose from {exact} to {filtered['exact_jobs']} of {jobs} jobs. "
-        f"The other {jobs - filtered['exact_jobs']} still had incomplete tags.",
-        colour=TEAL,
-    )
-    y = paragraph(
-        LEFT,
-        y + 19,
-        "The postings reuse sentence templates. Before rollout, compare both versions on the same independently "
-        "labelled jobs with unfamiliar wording. Adopt the filter only if precision improves without reducing recall.",
-    )
-    if y > 754:
-        raise ValueError(f"Review report length at {y}")
-    block(LEFT, 772, SPAN, 0.65, LINE)
+    paragraph(f"Skill tags in {jobs} job descriptions", size=17, leading=21, before=0, bold=True)
     paragraph(
-        LEFT,
-        788,
-        "OpenAI Codex drafted the labels, code and text. It checked the labels against the descriptions, "
-        "added the preference comparison and verified the figures against the saved CSV. No human edits are claimed.",
-        size=8.6,
-        leading=11.5,
-        colour=MUTED,
+        f"The model got {correct} of {predicted} tags right, but only {exact} of {jobs} postings had exactly "
+        "the right set of skills. Using every tag to screen applicants could exclude qualified students."
+    )
+
+    heading("How the tags were checked")
+    paragraph(
+        f"A tag counted as correct if it matched one of the {d['listed_skills']} listed skills and the posting "
+        "said the skill was required or used daily. A required skill without a matching tag counted "
+        "as a miss. The job title alone was insufficient."
+    )
+    paragraph(
+        "The main check assumes that students must meet every tag to qualify. Under that rule, tagging "
+        "a bonus skill is an error and omitting it carries no penalty. The last column shows how the "
+        "results change when optional skills also count."
+    )
+    paragraph(
+        "Each skill counted once per job. Matching ignored case and extra spaces and accepted "
+        f"{d['accepted_aliases']} equivalent names, including JS for JavaScript and Excel for Microsoft Excel. "
+        "A broader term did not qualify."
+    )
+
+    # Put the two interpretations side by side, with counts beside every rate.
+    def table_row(cells, header=False):
+        nonlocal y
+        c.setFont("Helvetica-Bold" if header else "Helvetica", 10.5)
+        y -= 15
+        for offset, cell in zip((0, 151, 325), cells):
+            c.drawString(MARGIN + offset, y, cell)
+        y -= 6
+
+    y -= 12
+    table_row(("Measure", "Required skills only", "Including preferences"), header=True)
+    rule()
+    for name, numerator, denominator in [
+        ("Precision", "tp", "predicted"),
+        ("Recall", "tp", "target"),
+        ("Miss rate", "fn", "target"),
+    ]:
+        cells = [name]
+        for score in (m, alt):
+            n, total = score[numerator], score[denominator]
+            cells.append(f"{100 * n / total:.1f}% ({n}/{total})")
+        table_row(cells)
+    rule()
+
+    heading("Where the model went wrong")
+    paragraph(
+        f"<b>Unsupported tags ({d['wrong_unrequested'] + d['wrong_unmapped']}).</b> "
+        f"The model added {d['wrong_unrequested']} listed skills that the jobs never asked for, "
+        f"including SAP in JD004 and Kubernetes in JD007. Another {d['wrong_unmapped']} tags, "
+        "including Leadership in JD003, had no match in the vocabulary."
+    )
+    paragraph(
+        f"<b>Optional skills ({d['wrong_preferred']}).</b> The model tagged Zendesk in JD009, where it "
+        "was a bonus, and missed it in JD029, where it was required. "
+        f"In {d['jobs_preferred_and_miss']} of {d['jobs_wrong_preferred']} jobs with a tagged preference, "
+        "the model also missed a requirement."
+    )
+    paragraph(
+        f"<b>Missed requirements ({missed}).</b> The model left out React in JD002 and both Interviewing "
+        "and HR Operations in JD010. In JD023 it returned API, which was too broad to count as REST APIs."
+    )
+
+    heading("What to change first")
+    paragraph(
+        f"Wrong tags were more frequent than misses ({wrong} versus {missed}). Before using a tag to screen "
+        "students, check that the posting names the skill as required or used daily. "
+        f"On these {jobs} jobs, this rule removed {wrong - filtered['fp']} wrong tags and kept all "
+        f"{correct} correct ones. Exact matches rose from {exact} to {filtered['exact_jobs']} of {jobs} jobs. "
+        f"The filter cannot recover the {missed} omitted skills."
+    )
+    paragraph(
+        "The postings reuse the same phrases. To test whether the rule works elsewhere, compare both "
+        "versions on the same independently labelled jobs with different wording. Keep the change only "
+        "if precision improves without a drop in recall."
+    )
+
+    y -= 17
+    rule()
+    paragraph(
+        "OpenAI Codex drafted the labels, code and report. It checked the labels against the descriptions, "
+        "added the comparison for optional skills and verified the counts against the saved CSV.",
+        size=9,
+        leading=12,
+        before=7,
     )
     c.showPage()
     c.save()

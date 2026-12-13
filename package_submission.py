@@ -34,15 +34,21 @@ def check_pdf(folder):
     results = json.loads((folder / "metrics.json").read_text(encoding="utf-8"))
     m, alt, d = (results[k] for k in ("required", "include_preferred", "diagnostics"))
     expected = [
-        f"PRECISION {100 * m['tp'] / m['predicted']:.1f}% {m['tp']}/{m['predicted']} tags correct",
-        f"MISS RATE {100 * m['fn'] / m['target']:.1f}% {m['fn']}/{m['target']} requirements missed",
-        f"RECALL {100 * m['tp'] / m['target']:.1f}% {m['tp']}/{m['target']} requirements found",
+        "Measure Required skills only Including preferences",
         f"Exact matches rose from {m['exact_jobs']} to {results['filtered']['exact_jobs']} of {m['jobs']} jobs",
-        f"{100 * alt['tp'] / alt['predicted']:.1f}% precision ({alt['tp']}/{alt['predicted']})",
-        f"{100 * alt['fn'] / alt['target']:.1f}% miss rate ({alt['fn']}/{alt['target']})",
         f"{d['jobs_preferred_and_miss']} of {d['jobs_wrong_preferred']} jobs",
         "OpenAI Codex",
     ]
+    for name, numerator, denominator in [
+        ("Precision", "tp", "predicted"),
+        ("Recall", "tp", "target"),
+        ("Miss rate", "fn", "target"),
+    ]:
+        cells = [name]
+        for result in (m, alt):
+            n, total = result[numerator], result[denominator]
+            cells.append(f"{100 * n / total:.1f}% ({n}/{total})")
+        expected.append(" ".join(cells))
     for phrase in expected:
         if phrase not in text:
             raise ValueError(f"Report is missing {phrase!r}")
