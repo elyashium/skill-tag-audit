@@ -1,0 +1,227 @@
+id,cluster,raw,original,original_review,candidate,candidate_review,cautious,cautious_review,hidden_original,hidden_original_review,hidden_candidate,hidden_candidate_review,hidden_cautious,hidden_cautious_review
+G0003,895aec9d0b472544,,,1,,0,,0,,1,,0,,0
+G0004,49c18981c2b9a579,,,1,,0,,0,,1,,0,,0
+G0010,08e5814104d9d382,AWS; Docker; Google Analytics; Java; Jira; Kubernetes; Microsoft Excel; PostgreSQL; Python; REST APIs; SQL; Tableau,AWS; Docker; Google Analytics; Java; Jira; Kubernetes; Microsoft Excel; PostgreSQL; Python; REST APIs; SQL; Tableau,1,Java; Python,1,Java; Python,1,AWS; Docker; Google Analytics; Java; Jira; Kubernetes; Microsoft Excel; PostgreSQL; Python; REST APIs; SQL; Tableau,1,Java; Python,1,Java; Python,1
+G0011,130bb85ef03108f0,,,1,,0,,0,,1,,0,,0
+G0014,badd9810c790ed0d,,,1,,0,,0,,1,,0,,0
+G0015,93eaea1372fe2679,,,1,,0,,0,,1,,0,,0
+G0018,f6e00934ba7d248c,,,1,,0,,0,,1,,0,,0
+G0021,edaffb4afc4917a9,,,1,,0,,0,,1,,0,,0
+G0022,83ffea4c9d4a2412,,,1,,0,,0,,1,,0,,0
+G0023,ce9d2672155b9200,,,1,,0,,0,,1,,0,,0
+G0027,2210d073a2157803,,,1,,0,,0,,1,,0,,0
+G0030,58f229276caa057a,,,1,,0,,0,,1,,0,,0
+G0032,18f59eff58c9bb56,,,1,,0,,0,,1,,0,,0
+G0033,d728426414b94fa7,,,1,,0,,0,,1,,0,,0
+G0035,f913f6fc6f1c79f9,,,1,,0,,0,,1,,0,,0
+G0036,883773760c43cfda,,,1,,0,,0,,1,,0,,0
+G0039,9d50193ec0a24f35,,,1,,0,,0,,1,,0,,0
+G0041,61ba600bccbe0779,,,1,,0,,0,,1,,0,,0
+G0047,f21ebf5cf0374577,,,1,,0,,0,,1,,0,,0
+G0048,3d8a54c01e4c07b4,,,1,,0,,0,,1,,0,,0
+G0051,0f6da41d1c7512de,,,1,,0,,0,,1,,0,,0
+G0053,4ae7f42096f182a2,,,1,,0,,0,,1,,0,,0
+G0054,8cc43cc170054ac1,AWS; C++; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes; Looker,AWS; C++; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes; Looker,1,C++; Java; JavaScript,1,C++; Java; JavaScript,1,AWS; C++; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes; Looker,1,C++; Java; JavaScript,1,C++; Java; JavaScript,1
+G0055,c522370bba55b129,,,1,,0,,0,,1,,0,,0
+G0056,47d8605e7c50cecd,,,1,,0,,0,,1,,0,,0
+G0058,99fc8f8450c0de38,,,1,,0,,0,,1,,0,,0
+G0059,9771a6798dada862,,,1,,0,,0,,1,,0,,0
+G0063,658a11253720a32e,,,1,,0,,0,,1,,0,,0
+G0064,ba77f2db1d666589,AWS; C++; CSS; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes,AWS; C++; CSS; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes,1,C++; Java; JavaScript,1,C++; Java; JavaScript,1,AWS; C++; CSS; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes,1,C++; Java; JavaScript,1,C++; Java; JavaScript,1
+G0066,f9ebf852cc2698d8,C++; Python,C++; Python,1,C++,0,C++,0,C++; Python,1,C++,1,C++,1
+G0069,54ce6b09d476f509,,,1,,0,,0,,1,,0,,0
+G0070,977cf0b20dc37159,,,1,,0,,0,,1,,0,,0
+G0071,f976c61d4d42b7c3,,,1,,0,,0,,1,,0,,0
+G0076,c02b996c6fd3ef92,,,1,,0,,0,,1,,0,,0
+G0077,cdf981397694f46c,C++; Java; Python,C++; Java; Python,1,C++; Java; Python,1,C++; Java; Python,1,C++; Java; Python,1,C++; Java; Python,1,C++; Java; Python,1
+G0078,5fd70fc133d87142,C++; Java; JavaScript,C++; Java; JavaScript,1,C++; Java; JavaScript,1,C++; Java; JavaScript,1,C++; Java; JavaScript,1,C++; Java; JavaScript,1,C++; Java; JavaScript,1
+G0079,1c436cd30d6d0cd4,,,1,,0,,0,,1,,0,,0
+G0080,6537c001797fc89e,,,1,,0,,0,,1,,0,,0
+G0081,94bbefb9cac0c0dd,,,1,,0,,0,,1,,0,,0
+G0085,7c2147021ca0f728,AWS; Java; Python,AWS; Java; Python,1,AWS; Java; Python,1,AWS; Java; Python,1,AWS; Java; Python,1,AWS; Java; Python,1,AWS; Java; Python,1
+G0086,426eb5d487063923,,,1,,0,,0,,1,,0,,0
+G0090,eedb7b167dedfdd9,,,1,,0,,0,,1,,0,,0
+G0093,6fd0fd6a96a42b55,,,1,,0,,0,,1,,0,,0
+G0106,c8d837ad065f02b7,,,1,,0,,0,,1,,0,,0
+G0108,fd62348df855248e,,,1,,0,,0,,1,,0,,0
+G0109,130cb051d1ffc4c9,AWS; C++,AWS; C++,1,C++,1,C++,1,AWS; C++,1,C++,1,C++,1
+G0112,906327e8cf6ffa33,AWS; Power BI,AWS; Power BI,1,,0,,0,AWS; Power BI,1,,0,,0
+G0113,5404cabb2fa0611e,,,1,,0,,0,,1,,0,,0
+G0120,05a5912c56e110cc,,,1,,0,,0,,1,,0,,0
+G0123,81dbcf3e46912f64,,,1,,0,,0,,1,,0,,0
+G0128,eb03255a85fb3d11,,,1,,0,,0,,1,,0,,0
+G0130,8a459c1c96754f7a,,,1,,0,,0,,1,,0,,0
+G0131,9ad4718cce8d12ae,,,1,,0,,0,,1,,0,,0
+G0132,d090dfecab1fd761,,,1,,0,,0,,1,,0,,0
+G0135,e2ed37bb1369c27b,,,1,,0,,0,,1,,0,,0
+G0139,4dacb235ea993260,AWS; C++; CSS; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes,AWS; C++; CSS; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes,1,Docker; Java; JavaScript; Kubernetes,1,Docker; Java; JavaScript; Kubernetes,1,AWS; C++; CSS; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes,1,Docker; Java; JavaScript; Kubernetes,1,Docker; Java; JavaScript; Kubernetes,1
+G0141,8e86abb7fc104c3d,Java; Python,Java; Python,1,Java; Python,1,Java; Python,1,Java; Python,1,Java; Python,1,Java; Python,1
+G0142,5b24f80d58e0cd77,,,1,,0,,0,,1,,0,,0
+G0146,51b9c057b034de7c,,,1,,0,,0,,1,,0,,0
+G0148,8d063094f451fbfb,,,1,,0,,0,,1,,0,,0
+G0150,ca5a2082d2dc6141,Java; JavaScript; REST APIs,Java; JavaScript; REST APIs,1,Java; JavaScript,1,Java; JavaScript,1,Java; JavaScript; REST APIs,1,Java; JavaScript,1,Java; JavaScript,1
+G0152,f101b86318cba7af,,,1,,0,,0,,1,,0,,0
+G0155,8da858b197d0337c,,,1,,0,,0,,1,,0,,0
+G0157,c9cfc78a67c81215,,,1,,0,,0,,1,,0,,0
+G0159,c0c24f909e8fe641,,,1,,0,,0,,1,,0,,0
+G0160,e746435d6523e056,,,1,,0,,0,,1,,0,,0
+G0165,2605ec54bfc2c749,,,1,,0,,0,,1,,0,,0
+G0167,67a42b37d64fecd5,,,1,,0,,0,,1,,0,,0
+G0170,e074b4ab46bc2e6e,,,1,,0,,0,,1,,0,,0
+G0172,0894a38369687a8c,,,1,,0,,0,,1,,0,,0
+G0174,2dbd5f81a0462bd6,,,1,,0,,0,,1,,0,,0
+G0178,3daa9fb20334ef80,,,1,,0,,0,,1,,0,,0
+G0180,0c15ffab0a24fe95,,,1,,0,,0,,1,,0,,0
+G0181,3052c3f962bf6225,,,1,,0,,0,,1,,0,,0
+G0183,472d0957316b7d5b,,,1,,0,,0,,1,,0,,0
+G0185,aca73a20e2ca5f4d,,,1,,0,,0,,1,,0,,0
+G0187,cdf981397694f46c,,,1,,0,,0,,1,,0,,0
+G0188,d12d439619264e99,,,1,,0,,0,,1,,0,,0
+G0194,3110aab206219fa6,,,1,,0,,0,,1,,0,,0
+G0195,e25ff42df80f6eea,,,1,,0,,0,,1,,0,,0
+G0196,796b7beb2395ca8e,AWS; Docker; Jira; Kubernetes; Pandas; Python; React; REST APIs; SQL; Tableau; TypeScript,AWS; Docker; Jira; Kubernetes; Pandas; Python; React; REST APIs; SQL; Tableau; TypeScript,1,Docker; Kubernetes; REST APIs,1,Docker; Kubernetes; REST APIs,1,AWS; Docker; Jira; Kubernetes; Pandas; Python; React; REST APIs; SQL; Tableau; TypeScript,1,Docker; Kubernetes; REST APIs,1,Docker; Kubernetes; REST APIs,1
+G0199,1088862558158e44,C++; Java; Python,C++; Java; Python,1,C++; Java; Python,1,C++; Java; Python,1,C++; Java; Python,1,C++; Java; Python,1,C++; Java; Python,1
+G0200,a13064f3383e0094,,,1,,0,,0,,1,,0,,0
+G0202,294f860b2efa7760,,,1,,0,,0,,1,,0,,0
+G0206,24fbb97a38a00f24,AWS; Docker; Google Analytics; Java; JavaScript; Kubernetes; Microsoft Excel; Node.js; Python; REST APIs; SQL; Tableau,AWS; Docker; Google Analytics; Java; JavaScript; Kubernetes; Microsoft Excel; Node.js; Python; REST APIs; SQL; Tableau,1,Java; JavaScript; Node.js; Python,1,Java; JavaScript; Node.js; Python,1,AWS; Docker; Google Analytics; Java; JavaScript; Kubernetes; Microsoft Excel; Node.js; Python; REST APIs; SQL; Tableau,1,Java; JavaScript; Node.js; Python,1,Java; JavaScript; Node.js; Python,1
+G0214,a57ea9f0389e858d,,,1,,0,,0,,1,,0,,0
+G0222,9efff7ab85df46af,,,1,,0,,0,,1,,0,,0
+G0225,ea10472b84fc0f27,,,1,,0,,0,,1,,0,,0
+G0234,80be750505f975bc,,,1,,0,,0,,1,,0,,0
+G0235,9623f7fb4c31c6b9,SQL,SQL,1,SQL,0,SQL,0,SQL,1,SQL,1,SQL,1
+G0236,e5de7c97bf03ad4e,C++; Docker; Git; Java; JavaScript; Kubernetes; Node.js; Python; React; REST APIs; SQL; Tableau,C++; Docker; Git; Java; JavaScript; Kubernetes; Node.js; Python; React; REST APIs; SQL; Tableau,1,C++; Java; JavaScript; Python,1,C++; Java; JavaScript; Python,1,C++; Docker; Git; Java; JavaScript; Kubernetes; Node.js; Python; React; REST APIs; SQL; Tableau,1,C++; Java; JavaScript; Python,1,C++; Java; JavaScript; Python,1
+G0237,1c5b4fa61b4194bb,,,1,,0,,0,,1,,0,,0
+G0244,1f5d3e730dc725a6,,,1,,0,,0,,1,,0,,0
+G0248,814d9a6f6ed7555f,CSS; HTML; Java; JavaScript; Python,CSS; HTML; Java; JavaScript; Python,1,CSS; HTML; Java; JavaScript; Python,1,CSS; HTML; Java; JavaScript; Python,1,CSS; HTML; Java; JavaScript; Python,1,CSS; HTML; Java; JavaScript; Python,1,CSS; HTML; Java; JavaScript; Python,1
+G0250,a6b0cb399159877c,,,1,,0,,0,,1,,0,,0
+G0254,445e443ae07257ef,,,1,,0,,0,,1,,0,,0
+G0256,1c18105ae1615679,,,1,,0,,0,,1,,0,,0
+G0262,92ca009311071daa,,,1,,0,,0,,1,,0,,0
+G0264,ca72e48e66b27ac5,,,1,,0,,0,,1,,0,,0
+G0265,492ead9433751fcd,,,1,,0,,0,,1,,0,,0
+G0266,d453e04b3c985de8,C++,C++,1,C++,0,C++,0,C++,1,C++,1,C++,1
+G0267,3cc5ca0f77530d66,,,1,,0,,0,,1,,0,,0
+G0270,59ca69c0ad757164,,,1,,0,,0,,1,,0,,0
+G0271,04b23d21dade0ebf,,,1,,0,,0,,1,,0,,0
+G0272,976764a38173b034,,,1,,0,,0,,1,,0,,0
+G0278,80c375f841aa6ab1,,,1,,0,,0,,1,,0,,0
+G0281,b458e6374aa2d161,,,1,,0,,0,,1,,0,,0
+G0282,9669fd1851e75026,,,1,,0,,0,,1,,0,,0
+G0284,237e0e2948731145,,,1,,0,,0,,1,,0,,0
+G0286,88c7dec255a97f04,,,1,,0,,0,,1,,0,,0
+G0291,a5ad1c41c1f001ea,,,1,,0,,0,,1,,0,,0
+G0320,db47b228646b1c10,AWS; C++; CSS; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes,AWS; C++; CSS; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes,1,HTML; Java; JavaScript,0,HTML; Java; JavaScript,0,AWS; C++; CSS; Docker; Figma; Git; Google Analytics; HTML; Java; JavaScript; Jira; Kubernetes,1,HTML; Java; JavaScript,1,HTML; Java; JavaScript,1
+G0330,73a167f965ac6d88,,,1,,0,,0,,1,,0,,0
+G0332,e89647b799bb2de1,,,1,,0,,0,,1,,0,,0
+G0337,fc79dbbf781dffe9,,,1,,0,,0,,1,,0,,0
+G0345,6fd0fd6a96a42b55,,,1,,0,,0,,1,,0,,0
+G0351,5f57f99e5c9e547a,,,1,,0,,0,,1,,0,,0
+G0363,8171ce9d9a32187d,,,1,,0,,0,,1,,0,,0
+G0365,4684f6355b59035c,,,1,,0,,0,,1,,0,,0
+G0374,d0bc601c5b55340f,,,1,,0,,0,,1,,0,,0
+G0376,bf3bd1a0ca715083,,,1,,0,,0,,1,,0,,0
+G0382,5148ace0d946f9fd,,,1,,0,,0,,1,,0,,0
+G0395,da01b9cfc9aafc59,,,1,,0,,0,,1,,0,,0
+G0412,11d54c4c1a7d722e,,,1,,0,,0,,1,,0,,0
+G0417,5f57f99e5c9e547a,,,1,,0,,0,,1,,0,,0
+G0423,9357311047d51679,,,1,,0,,0,,1,,0,,0
+G0439,d8591fe9549cebf0,,,1,,0,,0,,1,,0,,0
+G0448,bf1aa368983df313,,,1,,0,,0,,1,,0,,0
+G0455,f2e1bb9b189e812d,,,1,,0,,0,,1,,0,,0
+G0458,5c73325d39abf2a7,,,1,,0,,0,,1,,0,,0
+G0459,78debf4652bef8ff,Google Analytics; SQL; Tableau,Google Analytics; SQL; Tableau,1,Google Analytics; SQL; Tableau,1,Google Analytics; SQL; Tableau,1,Google Analytics; SQL; Tableau,1,Google Analytics; SQL; Tableau,1,Google Analytics; SQL; Tableau,1
+G0464,1265004fd874f8a4,,,1,,0,,0,,1,,0,,0
+G0476,5f57f99e5c9e547a,,,1,,0,,0,,1,,0,,0
+G0483,e3803f712253ef9b,,,1,,0,,0,,1,,0,,0
+G0485,64588575281ac7fe,,,1,,0,,0,,1,,0,,0
+G0507,d24ac3a291f07ebd,,,1,,0,,0,,1,,0,,0
+G0515,acbf1e5b035a2ce4,,,1,,0,,0,,1,,0,,0
+G0525,e58f8c7592fdf9f8,,,1,,0,,0,,1,,0,,0
+G0555,d0c3a3d686f0a54a,,,1,,0,,0,,1,,0,,0
+G0579,f9673a6b94d92506,Pandas; Python; SQL,Pandas; Python; SQL,1,Python,0,Python,0,Pandas; Python; SQL,1,Python; SQL,1,Python; SQL,1
+G0596,81a157d8bf54819e,,,1,,0,,0,,1,,0,,0
+G0603,c893b1f26a778efe,,,1,,0,,0,,1,,0,,0
+G0612,7967a2890b20a232,,,1,,0,,0,,1,,0,,0
+G0640,b0474c54cf65016b,,,1,,0,,0,,1,,0,,0
+G0651,9f40552576b8cc27,,,1,,0,,0,,1,,0,,0
+G0681,7ff9e3f69aef76a5,,,1,,0,,0,,1,,0,,0
+G0682,f8eb0f178cf476ef,,,1,,0,,0,,1,,0,,0
+G0691,b7643372178be5f3,,,1,,0,,0,,1,,0,,0
+G0737,cb8f448ef3e9fa11,,,1,,0,,0,,1,,0,,0
+G0741,5b5d6278a1b16edd,,,1,,0,,0,,1,,0,,0
+G0746,4aed9bf245ef2b43,,,1,,0,,0,,1,,0,,0
+G0755,ad5dbf6fd506f440,,,1,,0,,0,,1,,0,,0
+G0765,d14422dda24902fd,,,1,,0,,0,,1,,0,,0
+G0766,43b52c934ea263f5,,,1,,0,,0,,1,,0,,0
+G0787,a7eca5c24f6ad6a0,,,1,,0,,0,,1,,0,,0
+G0791,fd5604bc5aa14afc,,,1,,0,,0,,1,,0,,0
+G0795,a638aead94c1a7b9,,,1,,0,,0,,1,,0,,0
+G0796,b300b490e12758fc,Java; Python; SQL,Java; Python; SQL,1,Java; Python; SQL,1,Java; Python; SQL,1,Java; Python; SQL,1,Java; Python; SQL,1,Java; Python; SQL,1
+G0803,50f46abcf336a1ef,,,1,,0,,0,,1,,0,,0
+G0805,229c546351823291,,,1,,0,,0,,1,,0,,0
+G0808,bbe636fe9df4c186,,,1,,0,,0,,1,,0,,0
+G0809,b666e4a9ce44442f,,,1,,0,,0,,1,,0,,0
+G0810,f2ec4341bd8b3948,,,1,,0,,0,,1,,0,,0
+G0812,e66600bb30e0e770,,,1,,0,,0,,1,,0,,0
+G0816,c0019045672c2e88,,,1,,0,,0,,1,,0,,0
+G0817,862f9a0f42371080,,,1,,0,,0,,1,,0,,0
+G0824,61a2203fd82d3364,,,1,,0,,0,,1,,0,,0
+G0842,8f41a60e7c88a859,,,1,,0,,0,,1,,0,,0
+G0843,284e3aa1052c62e1,Java; Python; SQL,Java; Python; SQL,1,Java; Python; SQL,1,Java; Python; SQL,1,Java; Python; SQL,1,Java; Python; SQL,1,Java; Python; SQL,1
+G0844,c470af7e4be94ec8,,,1,,0,,0,,1,,0,,0
+G0846,80f0ce03da2bf797,,,1,,0,,0,,1,,0,,0
+G0848,8454b70a5cc4a667,,,1,,0,,0,,1,,0,,0
+G0855,e216dde310a9516e,,,1,,0,,0,,1,,0,,0
+G0857,902044adf0305975,,,1,,0,,0,,1,,0,,0
+G0859,12e79af419c6860e,,,1,,0,,0,,1,,0,,0
+G0861,c99dcf731f3a1104,Python; SQL,Python; SQL,1,Python; SQL,0,Python; SQL,0,Python; SQL,1,Python; SQL,1,Python; SQL,1
+G0863,c001bb442f913ba4,,,1,,0,,0,,1,,0,,0
+G0864,2dd001dc50257a3c,,,1,,0,,0,,1,,0,,0
+G0865,bb45006ae4587d43,,,1,,0,,0,,1,,0,,0
+G0876,dea5f1539411a33b,,,1,,0,,0,,1,,0,,0
+G0878,661ae00fa5bbf5d5,,,1,,0,,0,,1,,0,,0
+G0883,8148bf23f86bc4bd,,,1,,0,,0,,1,,0,,0
+G0887,643a720473fff93c,,,1,,0,,0,,1,,0,,0
+G0898,569fdbf88250f3d2,,,1,,0,,0,,1,,0,,0
+G0901,81bc7b01b8499050,,,1,,0,,0,,1,,0,,0
+G0905,c25c8d58aec2f8f8,,,1,,0,,0,,1,,0,,0
+G0907,dbfc19cd4ba5f91c,,,1,,0,,0,,1,,0,,0
+G0910,5fe7eb796c7727db,,,1,,0,,0,,1,,0,,0
+G0915,82cd4e266a40c2e6,,,1,,0,,0,,1,,0,,0
+G0917,d6c18f4b44b2afd8,,,1,,0,,0,,1,,0,,0
+G0919,bd600fd6734241fd,,,1,,0,,0,,1,,0,,0
+G0923,773c7478abacc007,,,1,,0,,0,,1,,0,,0
+G0924,18f43544d25d951e,,,1,,0,,0,,1,,0,,0
+G0930,b41b372267a2d068,,,1,,0,,0,,1,,0,,0
+G0946,ba652daa272695ea,,,1,,0,,0,,1,,0,,0
+G0957,59757f585a155c89,,,1,,0,,0,,1,,0,,0
+G0970,a2c738172edd0a9d,,,1,,0,,0,,1,,0,,0
+G0982,84cbc097377aaa38,,,1,,0,,0,,1,,0,,0
+G0986,40b4f4a1f184bb0a,,,1,,0,,0,,1,,0,,0
+G0993,7fcfef97036566cd,,,1,,0,,0,,1,,0,,0
+G0995,793cb51b1b11a3b6,,,1,,0,,0,,1,,0,,0
+G1001,57bfc801df9e8032,,,1,,0,,0,,1,,0,,0
+G1002,a2cfc11ed5d8df6d,,,1,,0,,0,,1,,0,,0
+G1009,41d4dc3c7de80a78,,,1,,0,,0,,1,,0,,0
+G1017,503e1efb9f92af6a,,,1,,0,,0,,1,,0,,0
+G1032,5451b4f309392a7f,,,1,,0,,0,,1,,0,,0
+G1033,b40c0d30720889ca,,,1,,0,,0,,1,,0,,0
+G1035,e651ea013888ede8,,,1,,0,,0,,1,,0,,0
+G1040,d0cfd2d97cda0bfa,AWS; C++; Docker; Java; Kubernetes; Microsoft Excel; Pandas; Power BI; Python; PyTorch; SQL; Tableau,AWS; C++; Docker; Java; Kubernetes; Microsoft Excel; Pandas; Power BI; Python; PyTorch; SQL; Tableau,1,C++; Java; Python,0,C++; Java; Python,0,AWS; C++; Docker; Java; Kubernetes; Microsoft Excel; Pandas; Power BI; Python; PyTorch; SQL; Tableau,1,C++; Java; Python,1,C++; Java; Python,1
+G1051,4b3d1670ae8cb996,,,1,,0,,0,,1,,0,,0
+G1068,96383fa15fb550b5,,,1,,0,,0,,1,,0,,0
+G1070,59d630f41cd8f2d5,,,1,,0,,0,,1,,0,,0
+G1106,d3c178dfc852a580,,,1,,0,,0,,1,,0,,0
+G1120,97ef25d73a1a5c89,,,1,,0,,0,,1,,0,,0
+G1129,c8ef637ca991db8d,,,1,,0,,0,,1,,0,,0
+G1152,091424290bf3306f,,,1,,0,,0,,1,,0,,0
+G1156,b96f621057dd9e49,,,1,,0,,0,,1,,0,,0
+G1168,62a61bb783873d0a,,,1,,0,,0,,1,,0,,0
+G1178,c299cca2694764eb,Python; SQL,Python; SQL,1,Python; SQL,1,Python; SQL,1,Python; SQL,1,Python; SQL,1,Python; SQL,1
+G1180,98dee14612e3abe5,,,1,,0,,0,,1,,0,,0
+G1182,3d488c32c43c4367,,,1,,0,,0,,1,,0,,0
+G1187,a628424957181c32,,,1,,0,,0,,1,,0,,0
+G1191,38a8c25e9e416100,,,1,,0,,0,,1,,0,,0
+G1197,98804957f52085e2,,,1,,0,,0,,1,,0,,0
+G1200,d6f4f6fc38bc6786,,,1,,0,,0,,1,,0,,0
+G1219,482dffa9c532d8fe,,,1,,0,,0,,1,,0,,0

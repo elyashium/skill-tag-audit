@@ -4,9 +4,9 @@ import csv
 import hashlib
 import io
 import json
-from pathlib import Path
 import re
 import sys
+from pathlib import Path
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
@@ -15,11 +15,37 @@ URL = "https://www.kaggle.com/api/v1/datasets/download/niyamatalmass/google-job-
 SHA = "f41a4ba262390c61ef46e67d3c2d80ba629c52dc1a3fbd31fcbcc3805bf295b6"
 MODEL = "qwen2.5:3b-instruct"
 DIGEST = "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
-TOOLS = (
-    "AWS|C++|CSS|Canva|Docker|Figma|Git|Google Analytics|HTML|Java|JavaScript|Jira|"
-    "Kubernetes|Looker|Microsoft Excel|Node.js|Pandas|PostgreSQL|Power BI|PyTorch|"
-    "Python|REST APIs|React|SAP|SQL|Tableau|TypeScript|WordPress|Zendesk"
-).split("|")
+TOOLS = [
+    "AWS",
+    "C++",
+    "CSS",
+    "Canva",
+    "Docker",
+    "Figma",
+    "Git",
+    "Google Analytics",
+    "HTML",
+    "Java",
+    "JavaScript",
+    "Jira",
+    "Kubernetes",
+    "Looker",
+    "Microsoft Excel",
+    "Node.js",
+    "Pandas",
+    "PostgreSQL",
+    "Power BI",
+    "PyTorch",
+    "Python",
+    "REST APIs",
+    "React",
+    "SAP",
+    "SQL",
+    "Tableau",
+    "TypeScript",
+    "WordPress",
+    "Zendesk",
+]
 FORMS = {k: k for k in TOOLS} | {
     "Excel": "Microsoft Excel",
     "Postgres": "PostgreSQL",
@@ -36,7 +62,7 @@ PATTERN = re.compile(
 )
 CHOICE = re.compile(
     r"\bor\b|\beither\b|\bincluding\b|such as|e\.g|one of|like |etc\b|equivalent|for example|/|i\.e\.",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -44,9 +70,8 @@ def source(path=None):
     if path:
         content = Path(path).read_bytes()
     else:
-        with urlopen(URL, timeout=60) as response:
-            with ZipFile(io.BytesIO(response.read())) as z:
-                content = z.read("job_skills.csv")
+        with urlopen(URL, timeout=60) as response, ZipFile(io.BytesIO(response.read())) as z:
+            content = z.read("job_skills.csv")
     if hashlib.sha256(content).hexdigest() != SHA:
         raise ValueError("Unexpected source snapshot")
     return csv.DictReader(io.StringIO(content.decode("utf8")))
@@ -78,10 +103,12 @@ def document(a, b):
     return f"Minimum qualifications:\n{a}\n\nPreferred qualifications:\n{b}"
 
 
-def tagger(text, base):
+def tagger(text, base, classify=False):
     schema = {
         "type": "object",
-        "properties": {"skills": {"type": "array", "maxItems": 12, "items": {"type": "string", "enum": TOOLS}}},
+        "properties": {
+            "skills": {"type": "array", "maxItems": 12, "items": {"type": "string", "enum": TOOLS}}
+        },
         "required": ["skills"],
     }
     prompt = (
@@ -89,14 +116,32 @@ def tagger(text, base):
         "Ignore preferred qualifications. Do not guess. If none are required, return an empty list. "
         "Use only these names: " + ", ".join(TOOLS) + '. Return JSON {"skills":["..."]}.\n\n' + text
     )
-    payload = dict(
-        model=MODEL,
-        prompt=prompt,
-        stream=False,
-        format=schema,
-        keep_alive="10m",
-        options=dict(temperature=0, seed=71, num_ctx=2048, num_predict=128),
-    )
+    if classify:
+        # Different interface, same local model. Retrieve names from the entire
+        # text, discarding positions and section membership before classification.
+        names = sorted({FORMS[s] for s in PATTERN.findall(text)})
+        schema = {
+            "type": "object",
+            "properties": {s: {"type": "boolean"} for s in names},
+            "required": names,
+            "additionalProperties": False,
+        }
+        prompt = (
+            "For each technology below, decide whether the employer requires it individually. "
+            "Respond true for a minimum requirement, false for a preference, example or one of several alternatives. "
+            "Return a JSON object with one boolean per name.\nTechnologies: "
+            + ", ".join(names)
+            + "\n\nJob posting:\n"
+            + text
+        )
+    payload = {
+        "model": MODEL,
+        "prompt": prompt,
+        "stream": False,
+        "format": schema,
+        "keep_alive": "10m",
+        "options": {"temperature": 0, "seed": 71, "num_ctx": 2048, "num_predict": 128},
+    }
     request = Request(
         base + "/api/generate",
         data=json.dumps(payload).encode(),
@@ -106,13 +151,20 @@ def tagger(text, base):
         result = json.load(f)
     if result["prompt_eval_count"] >= 1920 or result.get("done_reason") != "stop":
         raise ValueError("Check context or generation length")
-    values = json.loads(result["response"])["skills"]
+    answer = json.loads(result["response"])
+    if classify:
+        if sorted(answer) != names or not all(isinstance(v, bool) for v in answer.values()):
+            raise ValueError("Incomplete classification")
+        return [k for k in names if answer[k]]
+    values = answer["skills"]
     if not set(values) <= set(TOOLS):
         raise ValueError("Invalid output")
     return sorted(set(values))
 
 
-def predict(path, output, port):
+def predict(path, output, port, mode="extract"):
+    if mode not in {"extract", "classify"}:
+        raise ValueError(mode)
     base = f"http://127.0.0.1:{int(port)}"
     with urlopen(base + "/api/tags", timeout=30) as f:
         if not any(m["digest"] == DIGEST for m in json.load(f)["models"]):
@@ -122,7 +174,7 @@ def predict(path, output, port):
     for i, (key, a, b) in enumerate(pairs(path), 1):
         if key in saved:
             continue
-        saved[key] = tagger(document(a, b), base)
+        saved[key] = tagger(document(a, b), base, mode == "classify")
         output.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf8", newline="\n")
         if i % 20 == 0:
             print(i, "completed", flush=True)

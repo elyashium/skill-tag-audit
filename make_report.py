@@ -9,6 +9,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 from audit import ROOT, items, run
+from validation.evaluate import combined, counts, stress
 
 WIDTH, HEIGHT = A4
 MARGIN = 51
@@ -39,12 +40,28 @@ def check_examples(rows):
 def build(destination):
     rows, results = run()
     check_examples(rows)
-    m, alt, filtered = (results[k] for k in ("required", "include_preferred", "filtered"))
+    m, alt = results["required"], results["include_preferred"]
     d = results["diagnostics"]
     jobs, exact = m["jobs"], m["exact_jobs"]
     correct, wrong, missed = m["tp"], m["fp"], m["fn"]
     predicted = m["predicted"]
-    if wrong <= missed or filtered["tp"] != correct or filtered["fn"] != missed:
+    wording = stress()
+    split = wording["split"]["original"]
+    revised = wording["individual"]["cautious"]
+    external = combined()
+    original = counts(external, "original", "screening_targets")
+    public = counts(external, "cautious", "screening_targets")
+    second = combined("classify")
+    selected = counts(second, "cautious", "screening_targets")
+    masked = counts(second, "hidden_cautious", "screening_targets")
+    if (
+        wrong <= missed
+        or revised["lost"]
+        or original["changed_jobs"]
+        or public["lost"]
+        or selected["lost"]
+        or masked["changed_jobs"]
+    ):
         raise ValueError("Review the recommendation against the changed results.")
 
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -53,9 +70,9 @@ def build(destination):
     c.setTitle(f"Skill tag audit | {jobs} synthetic job descriptions")
     c.setCreator("ReportLab")
 
-    y = HEIGHT - 53
+    y = HEIGHT - 46
 
-    def paragraph(content, *, size=11, leading=15.8, before=8, bold=False):
+    def paragraph(content, *, size=11, leading=15, before=7, bold=False):
         nonlocal y
         style = ParagraphStyle(
             "body",
@@ -91,9 +108,8 @@ def build(destination):
         "as a miss. The job title alone was insufficient."
     )
     paragraph(
-        "The main check assumes that students must meet every tag to qualify. Under that rule, tagging "
-        "a bonus skill is an error and omitting it carries no penalty. The last column shows how the "
-        "results change when optional skills also count."
+        "The main check treats tags as eligibility criteria. Tagging a bonus skill is then an error, "
+        "and omitting it carries no penalty. The last column counts preferences as targets too."
     )
     paragraph(
         "Each skill counted once per job. Matching ignored case and extra spaces and accepted "
@@ -134,7 +150,7 @@ def build(destination):
     )
     paragraph(
         f"<b>Optional skills ({d['wrong_preferred']}).</b> The model tagged Zendesk in JD009, where it "
-        "was a bonus, and missed it in JD029, where it was required. "
+        "was a bonus. In JD029 it tagged optional Customer Support and missed required Zendesk. "
         f"In {d['jobs_preferred_and_miss']} of {d['jobs_wrong_preferred']} jobs with a tagged preference, "
         "the model also missed a requirement."
     )
@@ -143,25 +159,31 @@ def build(destination):
         "and HR Operations in JD010. In JD023 it returned API, which was too broad to count as REST APIs."
     )
 
-    heading("What to change first")
+    heading("Check the full posting before using a tag to screen")
     paragraph(
-        f"Wrong tags were more frequent than misses ({wrong} versus {missed}). Before using a tag to screen "
-        "students, check that the posting names the skill as required or used daily. "
-        f"On these {jobs} jobs, this rule removed {wrong - filtered['fp']} wrong tags and kept all "
-        f"{correct} correct ones. Exact matches rose from {exact} to {filtered['exact_jobs']} of {jobs} jobs. "
-        f"The filter cannot recover the {missed} omitted skills."
+        f"Wrong tags outnumbered misses {wrong} to {missed}. The first filter checked a single list. Moving "
+        f"one requirement per job to a separate sentence made it drop {split['lost']} correct tags. "
+        "The revision checks the whole posting and suggests removing tags that are absent or clearly optional."
     )
     paragraph(
-        "The postings reuse the same phrases. To test whether the rule works elsewhere, compare both "
-        "versions on the same independently labelled jobs with different wording. Keep the change only "
-        "if precision improves without a drop in recall."
+        f"On {jobs} individual rewrites with the original predictions held fixed, the revision removed "
+        f"{revised['removed']} of {wrong} wrong tags and kept all {correct} correct ones. It flagged "
+        f"{revised['review']} jobs for review. All {missed} omissions remained."
+    )
+    paragraph(
+        f"A separate test used {public['jobs']} public Google postings and a different model, Qwen. "
+        f"Qwen returned no tags for {original['empty_jobs']} postings on its first pass. On a second pass it judged each "
+        f"named technology. The revised filter removed {selected['removed']} of {selected['removed'] + selected['fp']} wrong tags "
+        f"and kept all {selected['tp']} correct ones. Without section headings, it removed none. "
+        "Use the check for review only."
     )
 
     y -= 17
     rule()
     paragraph(
-        "OpenAI Codex drafted the labels, code and report. It checked the labels against the descriptions, "
-        "added the comparison for optional skills and verified the counts against the saved CSV.",
+        "OpenAI Codex drafted the labels, code and report, then revised the filter after testing new wording. "
+        'The public test uses <link href="https://www.kaggle.com/datasets/niyamatalmass/google-job-skills">'
+        "Google Job Skills</link> section labels and Codex judgements on alternatives. See validation/protocol.md.",
         size=9,
         leading=12,
         before=7,

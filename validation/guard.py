@@ -7,19 +7,19 @@ from functools import lru_cache
 HEADING = re.compile(
     r"^(?P<kind>minimum|required|essential|preferred|optional|desired|bonus|nice to have|must.have)"
     r"(?: (?:qualifications|skills|experience|requirements))?\s*[:\-]\s*(?P<body>.*)$",
-    re.I,
+    re.IGNORECASE,
 )
 OPTIONAL = re.compile(
     r"\b(?:nice to have|bonus|optional|preferred|a plus|an advantage|helpful|not (?:a must|required|necessary|essential)|"
     r"would be (?:useful|welcome)|no experience (?:in|with) .+ needed)\b",
-    re.I,
+    re.IGNORECASE,
 )
 REQUIRED = re.compile(
     r"\b(?:you must|must have|you need|you will need|you'll need|required|mandatory|essential|"
     r"every day|daily|we need|minimum qualifications)\b",
-    re.I,
+    re.IGNORECASE,
 )
-CHOICE = re.compile(r"\b(?:or|either|one of|such as|for example)\b|e\.g\.", re.I)
+CHOICE = re.compile(r"\b(?:or|either|one of|such as|for example)\b|e\.g\.", re.IGNORECASE)
 VERSIONS = {"html5": "HTML", "css3": "CSS", "nodejs": "Node.js"}
 
 
@@ -27,10 +27,10 @@ VERSIONS = {"html5": "HTML", "css3": "CSS", "nodejs": "Node.js"}
 def names(keys):
     # Match the whole skill, preferring longer names such as User Research.
     terms = [re.escape(k).replace(r"\ ", r"\s+") for k in sorted(keys, key=lambda k: (-len(k), k))]
-    return re.compile(r"(?<![\w+])(?:" + "|".join(terms) + r")(?![\w+])", re.I)
+    return re.compile(r"(?<![\w+])(?:" + "|".join(terms) + r")(?![\w+])", re.IGNORECASE)
 
 
-def evidence(text, lookup, *, cautious=False):
+def evidence(text, lookup, *, cautious=True):
     spellings = lookup | {k: v for k, v in VERSIONS.items() if v in lookup.values()}
     pattern = names(tuple(sorted(spellings)))
     result = {}
@@ -55,7 +55,7 @@ def evidence(text, lookup, *, cautious=False):
                 continue
             optional = section_here is True or OPTIONAL.search(fragment)
             positive = section_here is False or REQUIRED.search(
-                re.sub(r"not (?:required|necessary|essential)", "", fragment, flags=re.I)
+                re.sub(r"not (?:required|necessary|essential)", "", fragment, flags=re.IGNORECASE)
             )
             mentions = list(pattern.finditer(fragment))
             # A free-text preference can govern just one item in a mixed sentence.
@@ -75,7 +75,8 @@ def evidence(text, lookup, *, cautious=False):
     return result
 
 
-def guard(description, pred, lookup, *, cautious=False):
+def guard(description, pred, lookup, *, cautious=True):
+    """Return proposed retained tags and a review flag. False replays the first draft."""
     states = evidence(description, lookup, cautious=cautious)
     kept = {}
     review = False

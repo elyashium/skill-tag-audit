@@ -18,11 +18,23 @@ FILES = (
     "README.md",
     "audit.py",
     "test_audit.py",
+    "test_validation.py",
     "make_report.py",
     "metrics.json",
     "data/reference.csv",
     "data/job-descriptions-tagged.csv",
     "data/skill-list.csv",
+    "validation/source.py",
+    "validation/evaluate.py",
+    "validation/variations.py",
+    "validation/guard.py",
+    "validation/prose.csv",
+    "validation/targets.csv",
+    "validation/decisions.csv",
+    "validation/classification.csv",
+    "validation/mentions.csv",
+    "validation/results.json",
+    "validation/protocol.md",
 )
 
 
@@ -33,9 +45,17 @@ def check_pdf(folder):
     text = " ".join(pdf.pages[0].extract_text().split())
     results = json.loads((folder / "metrics.json").read_text(encoding="utf-8"))
     m, alt, d = (results[k] for k in ("required", "include_preferred", "diagnostics"))
+    tests = json.loads((folder / "validation/results.json").read_text(encoding="utf-8"))
+    revised = tests["wording"]["individual"]["cautious"]
+    split = tests["wording"]["split"]["original"]
+    public = tests["public"]["classify"]["screening"]["all"]["cautious"]
     expected = [
         "Measure Required skills only Including preferences",
-        f"Exact matches rose from {m['exact_jobs']} to {results['filtered']['exact_jobs']} of {m['jobs']} jobs",
+        f"drop {split['lost']} correct tags",
+        f"removed {revised['removed']} of {m['fp']} wrong tags",
+        f"{revised['review']} jobs for review",
+        f"{public['jobs']} public",
+        f"removed {public['removed']} of {public['removed'] + public['fp']} wrong tags and kept all {public['tp']} correct",
         f"{d['jobs_preferred_and_miss']} of {d['jobs_wrong_preferred']} jobs",
         "OpenAI Codex",
     ]
@@ -66,11 +86,16 @@ def verify(candidate, folder):
             content = check_pdf(folder) if name == "report.pdf" else z.read(name).decode("utf-8")
             if re.search(r"(?i)(?:\b[a-z]:[\\/]|/(?:home|users)/|[\w.+-]+@[\w.-]+\.\w+)", content):
                 raise ValueError(f"Check {name} for local paths or email addresses")
-        for args in (("-m", "unittest", "-v"), ("audit.py",), ("make_report.py",)):
+        for args in (
+            ("-m", "unittest", "-v"),
+            ("audit.py",),
+            ("-m", "validation.evaluate"),
+            ("make_report.py",),
+        ):
             subprocess.run(
                 [sys.executable, "-B", *args], cwd=folder, check=True, stdout=subprocess.DEVNULL
             )
-        for name in ("labels.csv", "metrics.json", "report.pdf"):
+        for name in ("labels.csv", "metrics.json", "report.pdf", "validation/results.json"):
             if (folder / name).read_bytes() != z.read(name):
                 raise ValueError(f"Rebuilt {name} differs from its archived copy")
         check_pdf(folder)

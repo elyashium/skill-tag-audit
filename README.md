@@ -48,13 +48,25 @@ Precision divides correct predictions by all predictions. The miss rate divides 
 
 Including preferences makes precision look better and coverage worse. It gives the model credit for 20 more tags, but adds 50 targets. The predictions never changed.
 
-## First change to test
+## What changed after testing
 
-Require a supporting phrase in a required or daily-use clause before a predicted tag can screen out a student. The [prototype](audit.py) reads the description, vocabulary and predictions. It has no access to the reference labels. When it cannot recognise the structure, it preserves the predictions and flags the job for review.
+**Check the full posting before using a tag to screen a student.** There were 50 wrong predictions and 27 missed requirements. Checking existing tags can address the first problem. It cannot fill in omissions.
 
-On the same 50 jobs, the filter removed all 50 wrong tags and preserved all 150 correct ones. Exact matches rose from **10 to 29**. The remaining 21 postings still had omissions because the filter cannot add skills.
+The [original filter](audit.py) kept all 150 correct tags, removed all 50 wrong ones and raised exact matches from 10 to 29. Then a simple edit broke it. Moving the first requirement into its own sentence on every job cost the filter **43 correct tags**. It had treated one list as exhaustive.
 
-All 50 descriptions follow a few sentence templates. A random split would put familiar wording on both sides. Before deployment, freeze the rules and compare both versions on independently labelled postings with unfamiliar phrasing, negations and alternatives. Include flagged cases, inspect rejected tags and require higher precision without a drop in recall. This audit measures tag quality. It contains no student outcomes.
+The [revision](validation/guard.py) looks throughout the text. It suggests removing a tag when it finds no recognised mention or only explicit preference evidence. It keeps ambiguous mentions for review. The simulation counts suggested removals as removed and leaves unresolved tags in the score. No reviewer corrections are assumed.
+
+On [50 individual rewrites](validation/prose.csv), the revision kept 150 correct tags, removed 43 wrong ones and left 7 wrong ones. Precision rose from 150/200 (75.0%) to 150/157 (95.5%). Recall stayed at 150/177 (84.7%). **29 of 50 jobs still called for review.** The proposed tags stayed fixed to isolate the filter's response to wording. The original model was unavailable for new predictions.
+
+### Separate check on public postings
+
+The [supplementary evaluation](validation/protocol.md) uses 226 distinct qualification pairs from the [Google Job Skills collection](https://www.kaggle.com/datasets/niyamatalmass/google-job-skills). The source separates minimum and preferred qualifications. Codex mapped named tools and reviewed alternatives before inspecting model predictions. Qwen2.5 3B Instruct supplied new predictions locally. These results do not enter the assignment scores.
+
+The original filter sent every public case to review without changing a tag. Qwen's first run returned nothing on 199 of the 226 postings, so a second run asked it to judge each named technology. The revised check then removed 25 wrong tags and kept all 47 correct ones. Precision rose from 47/239 to 47/214, while recall stayed at 47/76. Hiding section headings from the filter eliminated the entire gain.
+
+Mentioning a tool in a minimum qualification does not make it compulsory. In G0078, JavaScript was required, while Java and C++ were options. The first run's filtered output kept all three. An applicant who knows JavaScript could still be screened out for lacking Java.
+
+Use the check to help a reviewer find questionable tags. Do not let it automatically reject a student. The data contain no applications or student outcomes.
 
 ## Reproduce the results
 
@@ -63,9 +75,10 @@ Python 3.10 or later is sufficient for scoring and tests. Run these from the pro
 ```sh
 python -m unittest -v
 python audit.py
+python -m validation.evaluate
 ```
 
-The tests check the original input hashes, reconstruct the skill sentences and recount the saved verdicts. The second command regenerates `labels.csv` and `metrics.json`. To rebuild the PDF, install ReportLab and run the renderer.
+The tests check the original input hashes, reconstruct the skill sentences and recount the saved verdicts. The second command regenerates `labels.csv` and `metrics.json`. The third runs the wording tests and scores the archived public decisions offline. [Replay instructions](validation/protocol.md) cover the optional source download and local inference. To rebuild the PDF, install ReportLab and run the renderer.
 
 ```sh
 python -m pip install reportlab==5.1.0
