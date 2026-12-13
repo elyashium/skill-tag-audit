@@ -75,5 +75,3 @@ python make_report.py
 ## Data and authorship
 
 The supplied [job descriptions](https://www.insiderone.in/work-samples/ai-ml/job-descriptions-tagged.csv) and [54-skill vocabulary](https://www.insiderone.in/work-samples/ai-ml/skill-list.csv) are synthetic. [SkillSpan](https://aclanthology.org/2022.naacl-main.366/) informed the focus on explicit text, [ESCO](https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/non-preferred-term) the treatment of aliases, and [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html) the pooled metric definitions. The six mappings are specific to this audit.
-
-OpenAI Codex drafted the reference labels, code and write-up. It checked the labels against the source text, added the alternative scoring rules and verified the reported counts from the saved CSV. No human edits or independent annotation are claimed.
