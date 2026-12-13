@@ -30,7 +30,7 @@ def names(keys):
     return re.compile(r"(?<![\w+])(?:" + "|".join(terms) + r")(?![\w+])", re.I)
 
 
-def evidence(text, lookup):
+def evidence(text, lookup, *, cautious=False):
     spellings = lookup | {k: v for k, v in VERSIONS.items() if v in lookup.values()}
     pattern = names(tuple(sorted(spellings)))
     result = {}
@@ -57,7 +57,11 @@ def evidence(text, lookup):
             positive = section_here is False or REQUIRED.search(
                 re.sub(r"not (?:required|necessary|essential)", "", fragment, flags=re.I)
             )
-            if (optional and positive) or CHOICE.search(fragment):
+            mentions = list(pattern.finditer(fragment))
+            # A free-text preference can govern just one item in a mixed sentence.
+            # Only an explicit section boundary can safely scope a list of preferences.
+            mixed = cautious and optional and section_here is None and len(mentions) > 1
+            if mixed or (optional and positive) or CHOICE.search(fragment):
                 state = "uncertain"
             elif optional:
                 state = "optional"
@@ -65,14 +69,14 @@ def evidence(text, lookup):
                 state = "required"
             else:
                 state = "uncertain"
-            for token in pattern.finditer(fragment):
+            for token in mentions:
                 key = " ".join(token.group().casefold().split())
                 result.setdefault(spellings[key], set()).add(state)
     return result
 
 
-def guard(description, pred, lookup):
-    states = evidence(description, lookup)
+def guard(description, pred, lookup, *, cautious=False):
+    states = evidence(description, lookup, cautious=cautious)
     kept = {}
     review = False
     for skill, raw in pred.items():
