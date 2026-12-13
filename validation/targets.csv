@@ -1,0 +1,227 @@
+id,minimum_mentions,preferred_only,choice_marker,screening_targets
+G0003,Python,SQL,1,
+G0004,Java; JavaScript,,1,
+G0010,C++; Java; JavaScript; Python,,1,
+G0011,SQL; Tableau,,1,
+G0014,Python; SQL; Tableau,,1,SQL
+G0015,Java; JavaScript; Node.js; Python,,1,
+G0018,C++; Java; Python,,1,
+G0021,Python,,1,
+G0022,C++; Java; Python,,1,
+G0023,,AWS,0,
+G0027,,C++; HTML; Java; JavaScript; Python,0,
+G0030,,Java; JavaScript; Python,0,
+G0032,C++; CSS; HTML; Java; JavaScript; Python,SQL,1,
+G0033,HTML; JavaScript; SQL,,1,
+G0035,,SQL,0,
+G0036,SQL,HTML; Java; JavaScript; Python,1,
+G0039,,Docker; Kubernetes,0,
+G0041,,C++; Java; JavaScript; Python,0,
+G0047,C++,,0,C++
+G0048,C++; Java; JavaScript; Python,CSS; HTML,1,
+G0051,,Google Analytics,0,
+G0053,,C++; Java; Python,0,
+G0054,C++; Java; JavaScript; Python,,1,
+G0055,CSS; HTML; JavaScript; SQL,Python,0,CSS; HTML; JavaScript; SQL
+G0056,Java; JavaScript; Node.js; Python; SQL,HTML,1,
+G0058,,Java; JavaScript; Python,0,
+G0059,,HTML,0,
+G0063,,Java; JavaScript; Python,0,
+G0064,C++; Java; JavaScript; Python,,1,
+G0066,C++,,0,C++
+G0069,,CSS; HTML; JavaScript; SQL,0,
+G0070,HTML; Java; JavaScript; Python; SQL,,1,SQL
+G0071,CSS; HTML; JavaScript,,1,CSS; HTML; JavaScript
+G0076,C++; Java; JavaScript; Python,,1,
+G0077,C++; CSS; HTML; Java; JavaScript; Python,SQL,1,
+G0078,C++; Java; JavaScript,CSS; HTML,1,JavaScript
+G0079,Python,,1,
+G0080,,C++; Java; JavaScript; Python,0,
+G0081,C++,Python,1,
+G0085,AWS; Java; Python,,1,
+G0086,SQL,,1,SQL
+G0090,,C++; Python,0,
+G0093,SAP,,0,SAP
+G0106,,Java; JavaScript; Python,0,
+G0108,,SQL,0,
+G0109,C++,,1,
+G0112,C++; Python,,1,
+G0113,,C++; HTML; Java; JavaScript; Python,0,
+G0120,HTML; JavaScript,,1,
+G0123,C++; CSS; HTML; Java; JavaScript; Python,SQL,1,
+G0128,Python; Tableau,,1,
+G0130,,HTML; Java; JavaScript; SQL,0,
+G0131,,HTML; Java; JavaScript,0,
+G0132,C++; Java; Python,,1,
+G0135,,C++; Python,0,
+G0139,,Docker; Java; JavaScript; Kubernetes; Python; SQL,0,
+G0141,C++; Java; Python,,1,
+G0142,SQL,,0,SQL
+G0146,Java; JavaScript; Node.js; Python,,1,
+G0148,C++,,1,
+G0150,Java; JavaScript,,1,Java; JavaScript
+G0152,Python; SAP,,1,
+G0155,,C++; Java,0,
+G0157,C++; Java; Python,,1,
+G0159,,SQL,0,
+G0160,SQL,Python,0,SQL
+G0165,Python; SAP,,1,
+G0167,C++; Java; JavaScript; Python,,1,
+G0170,C++; Java; Python,,1,
+G0172,,C++; Java; JavaScript; Python,0,
+G0174,,Java; Python,0,
+G0178,,HTML; Java; JavaScript,0,
+G0180,,HTML; Java; JavaScript; Python,0,
+G0181,,Python,0,
+G0183,,C++; Java; Python; SQL,0,
+G0185,C++; CSS; HTML; Java; JavaScript; Python,,1,
+G0187,C++; CSS; HTML; Java; JavaScript; Python,SQL,1,
+G0188,,C++; JavaScript; Python,0,
+G0194,SQL,,1,
+G0195,C++; Java; JavaScript; Python,,1,
+G0196,Docker; Kubernetes; REST APIs,,1,REST APIs
+G0199,C++; Java; Python,,1,
+G0200,Java; JavaScript,,0,Java; JavaScript
+G0202,SQL,,0,SQL
+G0206,Java; JavaScript; Node.js; Python,,1,
+G0214,C++; Java; JavaScript; Python,,1,
+G0222,,Java; JavaScript; Python,0,
+G0225,Python,,1,
+G0234,C++; CSS; HTML; Java; JavaScript; Python,SQL,1,
+G0235,SQL,,1,SQL
+G0236,C++; Java; JavaScript; Python,,1,
+G0237,C++; CSS; HTML; Java; JavaScript; Python,,1,
+G0244,,Python,0,
+G0248,CSS; HTML; Java; JavaScript; Python,,1,
+G0250,,C++; HTML; Java; JavaScript; Python,0,
+G0254,SAP,HTML; Java; JavaScript,1,SAP
+G0256,C++; Java; JavaScript,HTML,1,
+G0262,,SQL,0,
+G0264,,SAP,0,
+G0265,,AWS,0,
+G0266,C++,Python,1,
+G0267,,CSS; HTML; JavaScript,0,
+G0270,C++,Python,1,
+G0271,JavaScript; SQL,C++; Google Analytics; Java; Python,1,JavaScript
+G0272,,C++; Python,0,
+G0278,Python,,1,
+G0281,,Python,0,
+G0282,C++; Java; Python,,1,
+G0284,C++,,1,
+G0286,C++; Java; Python,,1,
+G0291,HTML; Java; JavaScript; Python; SQL,,1,SQL
+G0320,HTML; Java; JavaScript; Python,,1,Java; JavaScript; Python
+G0330,,JavaScript; Python; SQL,0,
+G0332,,SQL,0,
+G0337,SQL,Pandas; Python,1,
+G0345,SAP,,0,SAP
+G0351,,C++; Google Analytics; Python; SQL,0,
+G0363,HTML; JavaScript; SQL,,1,
+G0365,,CSS; HTML; JavaScript,0,
+G0374,Python; SQL,,1,
+G0376,,Google Analytics,0,
+G0382,,Google Analytics,0,
+G0395,,Google Analytics,0,
+G0412,Google Analytics; JavaScript; Python; SQL,,1,Google Analytics
+G0417,,C++; Google Analytics; Python; SQL,0,
+G0423,,JavaScript; Python; SQL,0,
+G0439,C++; Java; Python,,1,
+G0448,CSS; HTML,Google Analytics,1,CSS; HTML
+G0455,,SQL,0,
+G0458,,Google Analytics,0,
+G0459,SQL,Google Analytics; Tableau,0,SQL
+G0464,CSS; HTML,Google Analytics,1,CSS; HTML
+G0476,,Google Analytics,0,
+G0483,HTML,Java; Python,1,
+G0485,Google Analytics; SQL,JavaScript; Tableau,1,Google Analytics; SQL
+G0507,,SQL,0,
+G0515,SQL,C++; Java; Python,0,SQL
+G0525,SAP,,0,SAP
+G0555,Java,CSS; HTML; JavaScript,1,
+G0579,Python,SQL,0,Python
+G0596,,Google Analytics,0,
+G0603,,HTML; JavaScript,0,
+G0612,,Java; Python,0,
+G0640,Google Analytics,CSS; JavaScript,0,Google Analytics
+G0651,Python; SQL,,1,
+G0681,,Java; Python,0,
+G0682,Python; SQL,,1,SQL
+G0691,Google Analytics; SQL; Tableau,,1,
+G0737,SQL,C++; Java; Python,0,SQL
+G0741,Python; SQL,,1,SQL
+G0746,,CSS; JavaScript; Python,0,
+G0755,,Google Analytics,0,
+G0765,,SQL,0,
+G0766,HTML; JavaScript; Python; SQL,Git,1,
+G0787,,HTML; JavaScript,0,
+G0791,CSS; HTML; JavaScript,C++; Java; Python,0,CSS; HTML; JavaScript
+G0795,,Java; Python,0,
+G0796,C++; Java; Python; SQL,,1,SQL
+G0803,,HTML; JavaScript,0,
+G0805,CSS; HTML; JavaScript,Python,1,CSS; HTML; JavaScript
+G0808,,Python; SQL,0,
+G0809,,CSS; HTML; Java,0,
+G0810,CSS; HTML; JavaScript,,1,
+G0812,,CSS; HTML,0,
+G0816,,CSS; HTML,0,
+G0817,CSS; HTML; JavaScript,Python,1,CSS; HTML
+G0824,,CSS; HTML; JavaScript,0,
+G0842,,CSS; HTML; JavaScript,0,
+G0843,C++; Java; Python; SQL,,1,SQL
+G0844,,CSS; HTML; JavaScript,0,
+G0846,,HTML; JavaScript,0,
+G0848,Python; SQL,,0,Python; SQL
+G0855,CSS; HTML; JavaScript,Java,0,CSS; HTML; JavaScript
+G0857,,CSS; HTML; JavaScript,0,
+G0859,,CSS; HTML; JavaScript,0,
+G0861,C++; Java; Python; SQL,,1,SQL
+G0863,,CSS; HTML; JavaScript,0,
+G0864,CSS; HTML; JavaScript,,0,CSS; HTML; JavaScript
+G0865,CSS; HTML; JavaScript,,0,CSS; HTML; JavaScript
+G0876,SQL,,1,SQL
+G0878,SQL,,0,SQL
+G0883,,SQL; Tableau,0,
+G0887,SQL,,0,SQL
+G0898,SQL,,1,SQL
+G0901,SQL,C++; Java; Python,1,SQL
+G0905,SQL,,1,
+G0907,SQL,,1,
+G0910,Python; SQL,,1,
+G0915,SQL,,0,SQL
+G0917,,SQL,0,
+G0919,,SQL,0,
+G0923,,SQL,0,
+G0924,SQL,,1,
+G0930,,SQL,0,
+G0946,,SQL,0,
+G0957,SQL,Python,1,SQL
+G0970,,SQL,0,
+G0982,,SQL,0,
+G0986,Python; SQL,JavaScript; Tableau,1,SQL
+G0993,,C++; Python; SQL,0,
+G0995,,SQL,0,
+G1001,,C++; Python; SQL,0,
+G1002,,SQL,0,
+G1009,,SQL,0,
+G1017,,SQL,0,
+G1032,SQL,,1,
+G1033,,C++; Python; SQL,0,
+G1035,,SQL,0,
+G1040,C++; Java; Python,,1,
+G1051,SQL,Java; JavaScript; Python,1,
+G1068,,SQL,0,
+G1070,,SQL,0,
+G1106,,JavaScript; Python; SQL,0,
+G1120,,C++; Java; SQL,0,
+G1129,Python; SQL,,1,
+G1152,,HTML,0,
+G1156,,JavaScript; Python; SQL,0,
+G1168,,SQL,0,
+G1178,Python; SQL,,1,
+G1180,,SQL,0,
+G1182,,SQL,0,
+G1187,Java; Python,HTML; SQL,1,
+G1191,,SQL,0,
+G1197,,Python; SQL,0,
+G1200,Java; Python; SQL,HTML; JavaScript,1,SQL
+G1219,,SQL,0,

@@ -10,6 +10,12 @@ The pinned file has 1,250 records. Use only the two qualification fields. Drop e
 
 Run the local Qwen2.5 3B Instruct model with the fixed prompt, constrained vocabulary, seed and snapshot in `source.py`. It sees both original qualification blocks with their headings, no other fields, predictions or reference sets. It is a different model from the one that supplied the internship tags. Freeze both rules before inspecting its predictions. Compare the same proposed tags with the headings visible and removed from the filter input. The heading test measures use of structure and is not independent proof of understanding prose. The hidden-heading test does not rerun the tagger.
 
+### Screening interpretation and generation log
+
+The minimum-section score tests whether the model found names in that section. A stricter secondary score asks which names could actually screen out a student. Before inspecting model predictions, Codex reviewed the minimum lines containing tool names and recorded the individually required subset in `targets.csv`. Retain direct requirements and unqualified enumerations. Exclude examples, alternatives, slash-separated options and lists where any subset suffices. Retain separately required skills in the same sentence. For example, G0070 lists coding examples but asks for SQL separately. G0011 allows an alternative to SQL. Parenthetical lists can be debatable. These are Codex judgements based on employer sections, not independently human-verified skill labels. Keep all 226 pairs, including zero-target cases, under both interpretations.
+
+The first generation attempt hit its token limit on record 23. It was discarded. The restart bounds the JSON array at 12 items for **every** job. The model, seed, query, subset and both filters stayed fixed. Only completion counts were inspected during labelling.
+
 ## Controlled tests
 
 Keep the original model tags and reference sets fixed while varying the wording of every internship. Include a separate sentence with an additional requirement, different priorities and ordering, punctuation, bullet lists and natural prose. Keep results per wording family. These are paired checks of the filter. They do not increase the number of independent jobs or measure how the original model would retag rewritten text.

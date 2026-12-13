@@ -81,7 +81,7 @@ def document(a, b):
 def tagger(text, base):
     schema = {
         "type": "object",
-        "properties": {"skills": {"type": "array", "items": {"type": "string", "enum": TOOLS}}},
+        "properties": {"skills": {"type": "array", "maxItems": 12, "items": {"type": "string", "enum": TOOLS}}},
         "required": ["skills"],
     }
     prompt = (
