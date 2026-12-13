@@ -50,6 +50,8 @@ def check_pdf(folder):
     split = tests["wording"]["split"]["original"]
     public = tests["public"]["classify"]["screening"]["all"]["cautious"]
     expected = [
+        "does not name the skill-tagging model",
+        "A separate test ran Qwen2.5 3B Instruct",
         "Measure Required skills only Including preferences",
         f"drop {split['lost']} correct tags",
         f"removed {revised['removed']} of {m['fp']} wrong tags",

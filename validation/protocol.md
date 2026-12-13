@@ -1,5 +1,7 @@
 # Validation protocol
 
+The 50 internship cases use the supplied `model_tags` predictions. The assignment does not identify the original skill tagger. The public-posting tests use Qwen2.5 3B Instruct (Qwen).
+
 ## Results
 
 **The revision helped with explicit structure. Its benefit disappeared on the named-tool test when the filter could no longer see the headings.** The original filter left every public prediction unchanged and flagged all 226 jobs. The revised filter still left many alternatives in the results. No automatic eligibility decisions are justified.
@@ -34,13 +36,13 @@ Use the public [Google Job Skills collection](https://www.kaggle.com/datasets/ni
 
 The pinned file has 1,250 records. Use only the two qualification fields. Drop empty pairs, identical stripped pairs, contact or URL markers and CJK text. Retain every pair mentioning a tool in the fixed 29-name subset in `source.py`. The scope avoids general disciplines and ambiguous single letters. Count whole written names and the listed variants. A minimum mention wins if both sections name the same tool. Include preference-only cases as negative controls. Report results separately for cases with and without minimum mentions. A minimum section can give examples or alternatives. Report a conservative subset excluding rows with choice, example or slash markers in tool-bearing minimum lines. Never interpret all minimum-section mentions as individually compulsory.
 
-Run the local Qwen2.5 3B Instruct model with the fixed prompt, constrained vocabulary, seed and snapshot in `source.py`. It sees both original qualification blocks with their headings, no other fields, predictions or reference sets. It is a different model from the one that supplied the internship tags. Freeze both rules before inspecting its predictions. Compare the same proposed tags with the headings visible and removed from the filter input. The heading test measures use of structure and is not independent proof of understanding prose. The hidden-heading test does not rerun the tagger.
+Run the local Qwen2.5 3B Instruct model with the fixed prompt, constrained vocabulary, seed and snapshot in `source.py`. It sees both original qualification blocks with their headings, no other fields, predictions or reference sets. Freeze both rules before inspecting its predictions. Compare the same proposed tags with the headings visible and removed from the filter input. The heading test measures use of structure and is not independent proof of understanding prose. The hidden-heading test does not rerun the tagger.
 
 ### Screening interpretation and generation log
 
-The minimum-section score tests whether the model found names in that section. A stricter secondary score asks which names could actually screen out a student. Before inspecting model predictions, an AI assistant reviewed the minimum lines containing tool names and recorded the individually required subset in `targets.csv`. Retain direct requirements and unqualified enumerations. Exclude examples, alternatives, slash-separated options and lists where any subset suffices. Retain separately required skills in the same sentence. For example, G0070 lists coding examples but asks for SQL separately. G0011 allows an alternative to SQL. Parenthetical lists can be debatable. No independent human reviewer verified the skill-level judgements. Keep all 226 pairs, including zero-target cases, under both interpretations.
+The minimum-section score tests whether Qwen found names in that section. A stricter secondary score asks which names could actually screen out a student. Before inspecting Qwen predictions, an AI assistant reviewed the minimum lines containing tool names and recorded the individually required subset in `targets.csv`. Retain direct requirements and unqualified enumerations. Exclude examples, alternatives, slash-separated options and lists where any subset suffices. Retain separately required skills in the same sentence. For example, G0070 lists coding examples but asks for SQL separately. G0011 allows an alternative to SQL. Parenthetical lists can be debatable. No independent human reviewer verified the skill-level judgements. Keep all 226 pairs, including zero-target cases, under both interpretations.
 
-The first generation attempt hit its token limit on record 23. It was discarded. The restart bounds the JSON array at 12 items for **every** job. The model, seed, query, subset and both filters stayed fixed. Only completion counts were inspected during labelling.
+The first generation attempt hit its token limit on record 23. It was discarded. The restart bounds the JSON array at 12 items for **every** job. The Qwen version, seed, query, subset and both filters stayed fixed. Only completion counts were inspected during labelling.
 
 ## Controlled tests
 
@@ -70,7 +72,7 @@ The two remaining wrong tags on the supplied text are Customer Support in JD029 
 
 The original free extraction run produced no tags in 199 of 226 cases. Eight jobs produced 12 distinct names, the maximum allowed. This makes the pooled result sensitive to a few jobs. Two additional diagnostics ran on the same cases and labels after this issue was seen. Neither is a fresh holdout.
 
-1. In the classification run, the same model judged each matched technology individually. The candidate list contains names from both sections without their positions. The model still sees the full passage and its headings.
+1. In the classification run, Qwen judged each matched technology individually. The candidate list contains names from both sections without their positions. Qwen still sees the full passage and its headings.
 2. The all-mentions control starts with every named technology. Its recall is perfect by construction. It checks which names the rule would discard even if a tagger found every reference name.
 
 Each decisions file has one row per source ID. `raw` is the unfiltered set. `original`, `candidate` and `cautious` are the retained names. The middle version is the failed first full-text revision. The `hidden_` columns remove both headings only for the filter. Review fields are zero or one. [Detailed counts](results.json) include removals, IDs of lost valid tags, empty predictions, results on positive and negative cases separately and a subset excluding choice markers. A blank precision or recall denominator yields null.

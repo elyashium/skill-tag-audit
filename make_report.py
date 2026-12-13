@@ -97,8 +97,8 @@ def build(destination):
 
     paragraph(f"Skill tags in {jobs} job descriptions", size=17, leading=21, before=0, bold=True)
     paragraph(
-        f"The model got {correct} of {predicted} tags right, but only {exact} of {jobs} postings had exactly "
-        "the right set of skills. Using every tag to screen applicants could exclude qualified students."
+        f"Of the {predicted} tags in the supplied CSV, {correct} were correct. Only {exact} of {jobs} postings had exactly "
+        "the right set of skills. The assignment provides predictions but does not name the skill-tagging model."
     )
 
     heading("How the tags were checked")
@@ -141,22 +141,22 @@ def build(destination):
         table_row(cells)
     rule()
 
-    heading("Where the model went wrong")
+    heading("Errors in the supplied tags")
     paragraph(
         f"<b>Unsupported tags ({d['wrong_unrequested'] + d['wrong_unmapped']}).</b> "
-        f"The model added {d['wrong_unrequested']} listed skills that the jobs never asked for, "
+        f"The predictions included {d['wrong_unrequested']} listed skills that the jobs never asked for, "
         f"including SAP in JD004 and Kubernetes in JD007. Another {d['wrong_unmapped']} tags, "
         "including Leadership in JD003, had no match in the vocabulary."
     )
     paragraph(
-        f"<b>Optional skills ({d['wrong_preferred']}).</b> The model tagged Zendesk in JD009, where it "
-        "was a bonus. In JD029 it tagged optional Customer Support and missed required Zendesk. "
+        f"<b>Optional skills ({d['wrong_preferred']}).</b> JD009 included a Zendesk tag even though the skill "
+        "was a bonus. JD029 included optional Customer Support and omitted required Zendesk. "
         f"In {d['jobs_preferred_and_miss']} of {d['jobs_wrong_preferred']} jobs with a tagged preference, "
-        "the model also missed a requirement."
+        "the tags also missed a requirement."
     )
     paragraph(
-        f"<b>Missed requirements ({missed}).</b> The model left out React in JD002 and both Interviewing "
-        "and HR Operations in JD010. In JD023 it returned API, which was too broad to count as REST APIs."
+        f"<b>Missed requirements ({missed}).</b> The supplied tags omitted React in JD002 and both Interviewing "
+        "and HR Operations in JD010. In JD023 the tag API was too broad to count as REST APIs."
     )
 
     heading("Check the full posting before using a tag to screen")
@@ -171,9 +171,8 @@ def build(destination):
         f"{revised['review']} jobs for review. All {missed} omissions remained."
     )
     paragraph(
-        f"A separate test used {public['jobs']} public postings from "
-        '<link href="https://www.kaggle.com/datasets/niyamatalmass/google-job-skills">Google Job Skills</link> '
-        "and a different model, Qwen. "
+        f"A separate test ran Qwen2.5 3B Instruct on {public['jobs']} public postings from "
+        '<link href="https://www.kaggle.com/datasets/niyamatalmass/google-job-skills">Google Job Skills</link>. '
         f"Qwen returned no tags for {original['empty_jobs']} postings on its first pass. On a second pass it judged each "
         f"named technology. The revised filter removed {selected['removed']} of {selected['removed'] + selected['fp']} wrong tags "
         f"and kept all {selected['tp']} correct ones. Without section headings, it removed none. "
