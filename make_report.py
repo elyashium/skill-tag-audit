@@ -171,23 +171,15 @@ def build(destination):
         f"{revised['review']} jobs for review. All {missed} omissions remained."
     )
     paragraph(
-        f"A separate test used {public['jobs']} public Google postings and a different model, Qwen. "
+        f"A separate test used {public['jobs']} public postings from "
+        '<link href="https://www.kaggle.com/datasets/niyamatalmass/google-job-skills">Google Job Skills</link> '
+        "and a different model, Qwen. "
         f"Qwen returned no tags for {original['empty_jobs']} postings on its first pass. On a second pass it judged each "
         f"named technology. The revised filter removed {selected['removed']} of {selected['removed'] + selected['fp']} wrong tags "
         f"and kept all {selected['tp']} correct ones. Without section headings, it removed none. "
         "Use the check for review only."
     )
 
-    y -= 17
-    rule()
-    paragraph(
-        "OpenAI Codex drafted the labels, code and report, then revised the filter after testing new wording. "
-        'The public test uses <link href="https://www.kaggle.com/datasets/niyamatalmass/google-job-skills">'
-        "Google Job Skills</link> section labels and Codex judgements on alternatives. See validation/protocol.md.",
-        size=9,
-        leading=12,
-        before=7,
-    )
     c.showPage()
     c.save()
 

@@ -57,7 +57,7 @@ def check_pdf(folder):
         f"{public['jobs']} public",
         f"removed {public['removed']} of {public['removed'] + public['fp']} wrong tags and kept all {public['tp']} correct",
         f"{d['jobs_preferred_and_miss']} of {d['jobs_wrong_preferred']} jobs",
-        "OpenAI Codex",
+        "Use the check for review only.",
     ]
     for name, numerator, denominator in [
         ("Precision", "tp", "predicted"),
@@ -82,6 +82,8 @@ def verify(candidate, folder):
         if z.testzip() or z.namelist() != list(FILES):
             raise ValueError("Invalid archive or unexpected files")
         z.extractall(folder)
+        if "An AI coding assistant" not in z.read("README.md").decode("utf-8"):
+            raise ValueError("Missing tool-use disclosure in README.md")
         for name in FILES:
             content = check_pdf(folder) if name == "report.pdf" else z.read(name).decode("utf-8")
             if re.search(r"(?i)(?:\b[a-z]:[\\/]|/(?:home|users)/|[\w.+-]+@[\w.-]+\.\w+)", content):

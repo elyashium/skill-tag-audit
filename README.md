@@ -60,7 +60,7 @@ On [50 individual rewrites](validation/prose.csv), the revision kept 150 correct
 
 ### Separate check on public postings
 
-The [supplementary evaluation](validation/protocol.md) uses 226 distinct qualification pairs from the [Google Job Skills collection](https://www.kaggle.com/datasets/niyamatalmass/google-job-skills). The source separates minimum and preferred qualifications. Codex mapped named tools and reviewed alternatives before inspecting model predictions. Qwen2.5 3B Instruct supplied new predictions locally. These results do not enter the assignment scores.
+The [supplementary evaluation](validation/protocol.md) uses 226 distinct qualification pairs from the [Google Job Skills collection](https://www.kaggle.com/datasets/niyamatalmass/google-job-skills). The source separates minimum and preferred qualifications. The screening labels also distinguish required tools from alternatives. Qwen2.5 3B Instruct supplied new predictions locally. These results do not enter the assignment scores.
 
 The original filter sent every public case to review without changing a tag. Qwen's first run returned nothing on 199 of the 226 postings, so a second run asked it to judge each named technology. The revised check then removed 25 wrong tags and kept all 47 correct ones. Precision rose from 47/239 to 47/214, while recall stayed at 47/76. Hiding section headings from the filter eliminated the entire gain.
 
@@ -86,5 +86,7 @@ python make_report.py
 ```
 
 ## Data and authorship
+
+An AI coding assistant drafted the labels, code and report. After the split-sentence test exposed 43 lost tags, the assistant revised the filter to check the whole posting and flag ambiguous cases for review.
 
 The supplied [job descriptions](https://www.insiderone.in/work-samples/ai-ml/job-descriptions-tagged.csv) and [54-skill vocabulary](https://www.insiderone.in/work-samples/ai-ml/skill-list.csv) are synthetic. [SkillSpan](https://aclanthology.org/2022.naacl-main.366/) informed the focus on explicit text, [ESCO](https://esco.ec.europa.eu/en/about-esco/escopedia/escopedia/non-preferred-term) the treatment of aliases, and [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html) the pooled metric definitions. The six mappings are specific to this audit.
