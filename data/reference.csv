@@ -1,0 +1,51 @@
+jd_id,required,preferred
+JD001,Python; Statistics; Microsoft Excel,Data Cleaning
+JD002,React; TypeScript; CSS; JavaScript,HTML
+JD003,Docker; REST APIs; PostgreSQL; Node.js; Git,Python
+JD004,Content Writing; Research; WordPress,SEO
+JD005,Canva; Email Marketing; Copywriting; Google Analytics,Social Media Marketing
+JD006,Wireframing; User Research; Figma; Design Systems,Prototyping
+JD007,Financial Modelling; Microsoft Excel; Accounting; GST,Tally
+JD008,PyTorch; Python; SQL; Machine Learning; Statistics,Pandas
+JD009,Customer Support; Microsoft Excel; Written English,Zendesk
+JD010,Recruiting; Interviewing; HR Operations,Microsoft Excel
+JD011,Data Cleaning; SQL; Tableau; Microsoft Excel; Power BI,Python
+JD012,CSS; TypeScript; Git,HTML
+JD013,Node.js; PostgreSQL; Python,Docker
+JD014,Research; SEO; Content Writing,WordPress
+JD015,Email Marketing; Copywriting; Google Analytics; Canva,Social Media Marketing
+JD016,Prototyping; Figma; Design Systems,Wireframing
+JD017,Tally; Accounting; Financial Modelling,GST
+JD018,Machine Learning; Pandas; SQL; PyTorch,Statistics
+JD019,Microsoft Excel; Customer Support; Written English,Zendesk
+JD020,Recruiting; Microsoft Excel; Interviewing,HR Operations
+JD021,SQL; Tableau; Data Cleaning; Statistics,Python
+JD022,TypeScript; CSS; React; HTML; JavaScript,Git
+JD023,Python; Docker; Node.js; REST APIs,PostgreSQL
+JD024,WordPress; Copy Editing; SEO,Research
+JD025,Canva; Google Analytics; Email Marketing,Social Media Marketing
+JD026,Wireframing; Design Systems; Figma,Prototyping
+JD027,GST; Accounting; Tally; Financial Modelling,Microsoft Excel
+JD028,Machine Learning; Pandas; PyTorch,Python
+JD029,Microsoft Excel; Written English; Zendesk,Customer Support
+JD030,Microsoft Excel; HR Operations; Recruiting,Interviewing
+JD031,Data Cleaning; Microsoft Excel; Python; Statistics,SQL
+JD032,React; HTML; JavaScript; Git,CSS
+JD033,Python; Node.js; PostgreSQL; Git,REST APIs
+JD034,WordPress; Research; Content Writing,SEO
+JD035,Email Marketing; Google Analytics; Copywriting; Canva,Social Media Marketing
+JD036,User Research; Figma; Wireframing,Design Systems
+JD037,Financial Modelling; Tally; Accounting,GST
+JD038,Pandas; SQL; Python; PyTorch; Statistics,Machine Learning
+JD039,Microsoft Excel; Customer Support; Written English,Zendesk
+JD040,Recruiting; Interviewing; Microsoft Excel,HR Operations
+JD041,Power BI; Data Cleaning; Microsoft Excel,SQL
+JD042,JavaScript; React; Git,CSS
+JD043,REST APIs; PostgreSQL; Node.js,Git
+JD044,SEO; Content Writing; Copy Editing,Research
+JD045,Copywriting; Email Marketing; Social Media Marketing,Canva
+JD046,User Research; Design Systems; Figma; Prototyping,Wireframing
+JD047,Tally; Financial Modelling; GST; Microsoft Excel,Accounting
+JD048,Pandas; Python; Machine Learning; SQL; Statistics,PyTorch
+JD049,Microsoft Excel; Customer Support; Written English,Zendesk
+JD050,HR Operations; Microsoft Excel; Recruiting,Interviewing
